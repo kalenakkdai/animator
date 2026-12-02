@@ -247,3 +247,205 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   max-height: 35%;
   overflow: auto;
 }
+
+/* ── Extension: the random hex generator panel ──────────────────────────── */
+
+/* A strip under the controls listing each path's random hex code. */
+.generator {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #11112a;
+  border-bottom: 1px solid #3a3a5e;
+  max-height: 84px;
+  overflow: auto;
+  flex-shrink: 0;
+}
+
+.generator-title {
+  font-family: monospace;
+  font-size: 12px;
+  color: #b8a888;
+  white-space: nowrap;
+  padding-top: 3px;
+  min-width: 160px;
+}
+
+.hex-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.hex-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  background: #0d0d1a;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  color: #e8d8b0;
+}
+
+/* A code still spinning flickers like a slot machine; a locked one is solid. */
+.hex-chip.spinning {
+  color: #8a8aca;
+  border-color: #6a6aba;
+}
+
+.hex-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid #4a4a8a;
+}
+
+.hex-more {
+  font-family: monospace;
+  font-size: 12px;
+  color: #8a8aaa;
+  padding-top: 3px;
+}
+
+.hex-chip.locked {
+  border-color: #6a8a6a;
+}
+
+/* The panel's label and its Generate button, stacked on the left. */
+.generator-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.generate-btn {
+  background: #2a2a5a;
+  color: #e8d8b0;
+  border: 1px solid #6a6aba;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.generate-btn:hover { background: #3a3a7a; }
+
+/* ── Phase 3 additions: append to the end of animator.css ───────────────── */
+
+/* The tic-tac-toe panel under the control bar. */
+.game {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #14142e;
+  border-bottom: 1px solid #3a3a5e;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  gap: 4px;
+}
+
+.cell {
+  width: 56px;
+  height: 56px;
+  background: #0d0d1a;
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 22px;
+  cursor: pointer;
+}
+.cell:hover { background: #2a2a4a; }
+
+/* ── Extension: color picks won at tic-tac-toe, and the help panel ─────── */
+
+/* The game panel holds the board on the left and the rewards on the right. */
+.game {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.rewards {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #4a4a8a;
+  border-radius: 6px;
+  background: #0f0f24;
+}
+
+.reward-title { font-weight: 600; color: #e8d8b0; }
+
+.pick-counter {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 20px;
+  color: #ffd27a;
+}
+
+.pick-row { display: flex; align-items: center; gap: 8px; }
+
+.color-input {
+  width: 44px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+.reward-hint { font-size: 12px; color: #8a8aaa; }
+
+.generate-btn:disabled,
+.color-input:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.pick-badge { color: #ffd27a; }
+
+/* Hex chips are buttons, so a path can be chosen for a color pick. */
+.hex-chip { cursor: pointer; }
+.hex-chip.selected {
+  border-color: #ffd27a;
+  box-shadow: 0 0 0 1px #ffd27a;
+}
+
+/* The help panel: how to operate the app and the game's rules. */
+.help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 10px 18px;
+  background: #16163a;
+  border-bottom: 1px solid #3a3a5e;
+  font-size: 13px;
+  max-height: 45%;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.help h3 { margin: 6px 0 4px; font-size: 14px; color: #e8d8b0; }
+.help ul { margin: 0; padding-left: 18px; }
+.help li { margin: 2px 0; }
+.help-col { flex: 1; min-width: 240px; }
+.help-key {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: #ffd27a;
+}
